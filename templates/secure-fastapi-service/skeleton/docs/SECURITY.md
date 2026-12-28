@@ -3,6 +3,10 @@
 ## Defaults
 
 - Runtime dependencies and the Python base image are pinned.
+- Alpine security updates are pinned in the Dockerfile when the upstream image
+  lags distribution fixes. Review these package pins when refreshing the base
+  image and verify the built image with `make validate-trivy-online` at the
+  ForgePath repository root.
 - The container runs as UID/GID 10001 and does not need a writable root filesystem.
 - The pod uses RuntimeDefault seccomp, drops all capabilities, disallows privilege
   escalation, and does not mount a service account token.
